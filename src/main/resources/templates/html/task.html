@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <script th:src="@{/js/bootstrap.bundle.min.js}" defer="defer"></script>
+    <script th:src="@{/js/tasklogger.js}" defer="defer"></script>
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" /> -->
+    <style>
+        .table-responsive {
+            height: 90vh;
+            overflow: auto;
+        }
+
+        .table-responsive thead th {
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 2;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar bg-primary" data-bs-theme="dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">TaskLogger</a>
+        </div>
+    </nav>
+    <div class="m-2 alertContainer"></div>
+    <div class="container w-100">
+        <div class="bg-primary text-light p-1 d-flex justify-content-between align-items-center flex-wrap gap-1">
+            <span>Task List</span>
+            <div>
+                <div class="input-group">
+                    <input type="text" class="form-control task-keyword" placeholder="Search" />
+                    <button class="btn btn-success" onclick="handleTaskSearch();">Go</button>
+                </div>
+            </div>
+            <button class="btn btn-default bg-white text-black" id="addTaskBtn" onclick="showAddTaskModal();">Add
+                Task</button>
+        </div>
+        <div th:include="~{/fragment/task-list}" class="task-table-container"></div>
+    </div>
+    <script>
+        const keywordInput = document.querySelector('.task-keyword');
+
+        keywordInput.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                handleTaskSearch();
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+<th:fragment>
+     <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Id</th>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Hours Spent</th>
+                        <th>Task Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="task : ${taskList}">
+                        <td th:text="${task.id}"></td>
+                        <td th:text="${task.title}"></td>
+                        <td th:text="${task.description}"></td>
+                        <td th:text="${task.hoursSpent}"></td>
+                        <td th:text="${#temporals.format(task.taskDate, 'yyyy-MM-dd')}"></td>
+                        <td>
+                            <button class="material-symbols-outlined btn btn-primary"  th:onclick="showEditTaskModal([[${task.id}]])">edit</button>
+                            <button class="material-symbols-outlined btn btn-danger" th:data-id="${task.id}"
+                                onclick="handleDeleteTask(event)">delete</button>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(taskList)}">
+                        <td colspan="6" class="text-center">No tasks found</td>
+                    </tr>
+                </tbody>
+            </table>
+</th:fragment>
